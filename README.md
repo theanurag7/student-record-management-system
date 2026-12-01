@@ -26,9 +26,9 @@ The project ties together three core CS subjects in one working system:
 ## Architecture
 
 ```
- ┌──────────┐        TCP (127.0.0.1:65432)        ┌─────────────────────────┐
- │ client.py│  ───────────────────────────────▶   │        server.py        │
- │  (menu)  │  ◀───────────────────────────────   │  one thread per client  │
+ ┌──────────┐        TCP (127.0.0.1:65432)         ┌─────────────────────────┐
+ │ client.py│  ───────────────────────────────▶   │        server.py         │
+ │  (menu)  │  ◀───────────────────────────────   │  one thread per client   │
  └──────────┘        text commands / replies       └───────────┬─────────────┘
  ┌──────────┐                                                  │
  │ client.py│  ────────────────────────────────────────────────┤
