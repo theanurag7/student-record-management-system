@@ -14,10 +14,7 @@ def _connect():
     return sqlite3.connect(DB_FILE, timeout=10)
 
 
-# ══════════════════════════════════════════════════════════════════════════════
 # SCHEMA SETUP
-# ══════════════════════════════════════════════════════════════════════════════
-
 def init_db():
     """
     Creates the 3 tables if they don't exist. Call once at server startup.
@@ -63,14 +60,12 @@ def init_db():
         """)
         conn.commit()
     finally:
-        conn.close()   # Always close, even if error occurs
+        conn.close()  
     print("[DB] Tables ready.")
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-# CREATE — Add a student
-# ══════════════════════════════════════════════════════════════════════════════
 
+# CREATE — Add a student
 def add_student(name, roll, dept_name, year):
     """
     Inserts a new student.
@@ -101,16 +96,13 @@ def add_student(name, roll, dept_name, year):
             return f"SUCCESS: '{name}' added with roll {roll}."
 
     except sqlite3.IntegrityError:
-        conn.rollback()   # Cancel the failed transaction cleanly
+        conn.rollback()  
         return f"ERROR: Roll number '{roll}' already exists."
     finally:
-        conn.close()      # Always runs — releases the SQLite write lock
+        conn.close()
 
 
-# ══════════════════════════════════════════════════════════════════════════════
 # READ — View all students
-# ══════════════════════════════════════════════════════════════════════════════
-
 def view_all():
     """
     SELECT with a JOIN.
@@ -152,10 +144,7 @@ def view_all():
     return "\n".join(lines)
 
 
-# ══════════════════════════════════════════════════════════════════════════════
 # READ — Search one student by roll number
-# ══════════════════════════════════════════════════════════════════════════════
-
 def search_student(roll):
     """
     JOIN + WHERE to find a specific student.
@@ -184,9 +173,7 @@ def search_student(roll):
             f"Dept: {row[3]}  Year: {row[4]}")
 
 
-# ══════════════════════════════════════════════════════════════════════════════
 # UPDATE — Add or update a grade
-# ══════════════════════════════════════════════════════════════════════════════
 
 def update_grade(roll, subject, marks):
     """
@@ -233,10 +220,7 @@ def update_grade(roll, subject, marks):
         conn.close()
 
 
-# ══════════════════════════════════════════════════════════════════════════════
 # DELETE — Remove a student and their grades
-# ══════════════════════════════════════════════════════════════════════════════
-
 def delete_student(roll):
     """
     Delete order matters due to FOREIGN KEY constraint:
@@ -265,10 +249,7 @@ def delete_student(roll):
         conn.close()
 
 
-# ══════════════════════════════════════════════════════════════════════════════
 # READ — View grades + average
-# ══════════════════════════════════════════════════════════════════════════════
-
 def view_grades(roll):
     """
     Uses AVG() — an aggregate function.
@@ -315,10 +296,7 @@ def view_grades(roll):
     return "\n".join(lines)
 
 
-# ══════════════════════════════════════════════════════════════════════════════
 # TEST BLOCK — run: python database.py
-# ══════════════════════════════════════════════════════════════════════════════
-
 if __name__ == "__main__":
     if os.path.exists(DB_FILE):
         os.remove(DB_FILE)
